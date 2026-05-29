@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <h1>👋 Hey Senior</h1>
+
+        <p>
+            We made a website for you.
+        </p>
+
+        <p>
+            Why?
+        </p>
+
+        <p>
+            That's a very good question.
+        </p>
+
+        <p>
+            Unfortunately, we're not answering it.
+        </p>
+
+        <button onclick="showPage(2)">
+            Let's Begin →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <h1>🤔 A Few Important Questions</h1>
+
+        <p class="subtitle">
+            Please answer these completely serious questions.
+        </p>
+
+        <!-- QUESTION 1 -->
+
+        <div id="q1" class="question-box">
+
+            <h2>
+                Which button would you trust?
+            </h2>
+
+            <div class="options">
+
+                <button onclick="selectAnswer(1)">
+                    Blue Button 🔵
+                </button>
+
+                <button onclick="selectAnswer(1)">
+                    Red Button 🔴
+                </button>
+
+                <button onclick="selectAnswer(1)">
+                    Green Button 🟢
+                </button>
+
+                <button onclick="selectAnswer(1)">
+                    Suspicious Button 🤨
+                </button>
+
+            </div>
+
+            <div class="tiny-clue">
+                FOREVER
+            </div>
+
+            <div id="nav1" class="nav-buttons">
+
+                <button onclick="showPage(1)">
+                    ← Go Back
+                </button>
+
+                <button onclick="nextQuestion(1,2)">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- QUESTION 2 -->
+
+        <div id="q2" class="question-box hidden">
+
+            <h2>
+                What usually causes the most problems?
+            </h2>
+
+            <div class="options">
+
+                <button onclick="selectAnswer(2)">
+                    Bad Decisions 😅
+                </button>
+
+                <button onclick="selectAnswer(2)">
+                    Good Decisions 🤔
+                </button>
+
+                <button onclick="selectAnswer(2)">
+                    No Decisions 😶
+                </button>
+
+                <button onclick="selectAnswer(2)">
+                    Other People 😂
+                </button>
+
+            </div>
+
+            <div class="tiny-clue">
+                TOGETHER
+            </div>
+
+            <div id="nav2" class="nav-buttons">
+
+                <button onclick="prevQuestion(2,1)">
+                    ← Go Back
+                </button>
+
+                <button onclick="showPage(3)">
+                    Continue →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <h1>🔐 One Final Thing</h1>
+
+        <p>
+            Enter the secret code.
+        </p>
+
+        <input
+            type="text"
+            id="codeInput"
+            placeholder="Enter Code">
+
+        <br>
+
+        <div class="code-buttons">
+
+            <button onclick="checkCode()">
+                Verify
+            </button>
+
+            <button onclick="showHint()">
+                Need Hint?
+            </button>
+
+            <button onclick="backToClues()">
+                ← Go Back
+            </button>
+
+        </div>
+
+        <p class="small-text">
+            Not everything important is obvious.
+        </p>
+
+        <p id="hintText"></p>
+
+        <p id="codeResult"></p>
+
+    </div>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <h1>😵 Oops...</h1>
+
+        <p>
+            Something went wrong.
+        </p>
+
+        <p>
+            Or did it?
+        </p>
+
+        <button onclick="showPage(5)">
+            Continue →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+    <div class="card">
+
+        <h1>😂 Got You</h1>
+
+        <p>
+            That wasn't actually an error.
+        </p>
+
+        <p>
+            Just tried to ragebait you. Hehe.
+        </p>
+
+        <div class="prank-area">
+
+            <button id="fakeNext">
+                NEXT
+            </button>
+
+            <button id="realNext"
+                    onclick="showPage(6)">
+                GO BACK
+            </button>
+
+        </div>
+
+        <p id="prankMessage"></p>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+
+    <div class="card">
+
+        <h1>🏆 Congratulations</h1>
+
+        <p>
+            You've survived:
+        </p>
+
+        <ul>
+
+            <li>Questions</li>
+            <li>Confusion</li>
+            <li>Fake Errors</li>
+            <li>Questionable Design Choices</li>
+
+        </ul>
+
+        <p>
+            One last thing remains.
+        </p>
+
+        <button onclick="showPage(7)">
+            Reveal →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 7 -->
+
+<section class="page farewell-page" id="page7">
+
+    <div class="card farewell-card">
+
+        <h1>🎉 The Secret Is Out 🎉</h1>
+
+        <p>
+            All of that...
+        </p>
+
+        <p>
+            Just for this invitation.
+        </p>
+
+        <div class="invite-box">
+
+            <h2>FAREWELL 2026</h2>
+
+            <p>
+                <strong>Batch:</strong>
+                2022 - 2026
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                30 May 2026
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                7:00 PM
+            </p>
+
+            <p>
+                <strong>Venue:</strong>
+                Room No. 308
+            </p>
+
+        </div>
+
+        <p>
+            Thank you for all the memories,
+            guidance,
+            laughter,
+            and chaos.
+        </p>
+
+        <p>
+            We hope you'll join us
+            for one final evening together.
+        </p>
+
+        <h3>
+            ❤️ With Love,
+            Your Juniors ❤️
+        </h3>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
